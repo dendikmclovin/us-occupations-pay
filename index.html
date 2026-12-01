@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Final Project Website — The Biggest Jobs Pay the Least</title>
+<style>
+  :root{
+    --bg:#f6f7f5; --surface:#ffffff; --surface2:#eef1ee; --ink:#16222d; --muted:#5a6b78; --line:#dde3dd;
+    --navy:#14365e; --navy2:#0e2a4a; --teal:#0e7a6b; --teal-soft:#e6f2ef; --amber:#b45309; --amber-soft:#fdf2e3;
+    --orange:#c75b12; --radius:14px; --radius-sm:10px;
+    --shadow:0 1px 2px rgba(20,40,60,.06),0 8px 28px rgba(20,40,60,.07);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0d141b; --surface:#16202b; --surface2:#1c2938; --ink:#e9eff3; --muted:#9db0bd; --line:#263646; --navy:#7fb0e6; --teal:#3ec9b2; --teal-soft:#14332e; --amber-soft:#352712; --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35); }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-system,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;font-size:16px}
+  a{color:var(--navy);text-decoration-thickness:1px;text-underline-offset:3px}
+  button,[role="button"],a.btn{min-height:44px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  /* Nav */
+  .nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0}
+  .nav-brand{font-weight:700;font-size:15px;letter-spacing:.01em;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px;min-height:44px}
+  .nav-brand i{width:30px;height:30px;border-radius:8px;background:var(--navy);color:#fff;display:grid;place-items:center;font-style:normal;font-size:16px;flex:none}
+  @media (prefers-color-scheme: dark){ .nav-brand i{background:#234a73} }
+  .nav-links{display:flex;gap:4px;flex-wrap:wrap}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:600;padding:10px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+  .nav-links a:hover{color:var(--ink);background:var(--surface2)}
+  @media(max-width:640px){ .nav-links a{padding:10px 8px;font-size:13px} .nav-brand span{display:none} }
+  /* Hero */
+  .hero{padding:44px 0 8px}
+  .meta{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+  h1{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:clamp(36px,6vw,58px);line-height:1.05;letter-spacing:-.02em;margin:12px 0 14px;font-weight:700;max-width:14ch}
+  h1 em{font-style:italic;color:var(--navy)}
+  .lede{font-size:clamp(17px,2.4vw,20px);color:var(--muted);max-width:680px;margin:0 0 8px;line-height:1.55}
+  .byline{font-size:14px;color:var(--muted);margin-top:14px}
+  .byline strong{color:var(--ink)}
+  /* KPI */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0 8px}
+  @media(max-width:820px){ .kpis{grid-template-columns:1fr 1fr} }
+  @media(max-width:420px){ .kpis{grid-template-columns:1fr} }
+  .kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 14px;box-shadow:var(--shadow)}
+  .kpi b{display:block;font-family:Georgia,serif;font-size:34px;line-height:1;letter-spacing:-.02em;color:var(--ink)}
+  .kpi b span{color:var(--teal)}
+  .kpi label{display:block;margin-top:8px;font-size:13.5px;line-height:1.45;color:var(--muted)}
+  /* Sections */
+  section{padding:36px 0 8px}
+  .sec-head{max-width:720px;margin-bottom:20px}
+  h2{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:clamp(26px,4vw,34px);line-height:1.15;letter-spacing:-.015em;margin:0 0 8px}
+  h3{font-size:18px;margin:0 0 6px;line-height:1.3}
+  .sec-head p{color:var(--muted);margin:0;font-size:16.5px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+  /* Charts */
+  .charts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:820px){ .charts{grid-template-columns:1fr} }
+  .chart-card h3{font-size:16px}
+  .chart-card p{font-size:14px;color:var(--muted);margin:4px 0 14px}
+  .bar-row{margin:14px 0}
+  .bar-row .bl{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;font-weight:600;margin-bottom:6px}
+  .bar-row .bl span:last-child{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:700;white-space:nowrap}
+  .track{height:22px;background:var(--surface2);border-radius:6px;overflow:hidden}
+  .fill{height:100%;border-radius:6px;background:var(--navy)}
+  .fill.teal{background:var(--teal)} .fill.orange{background:var(--orange)} .fill.grey{background:#8aa0b0}
+  .note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
+  /* Findings */
+  .findings{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:820px){ .findings{grid-template-columns:1fr} }
+  .finding{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+  .finding .num{width:34px;height:34px;border-radius:50%;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;font-weight:800;font-size:15px;margin-bottom:12px}
+  .finding p{margin:0;color:var(--muted);font-size:14.5px}
+  .finding strong{color:var(--ink)}
+  /* Method */
+  .method{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:820px){ .method{grid-template-columns:1fr} }
+  .step{border-top:3px solid var(--navy);padding-top:14px}
+  .step small{font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:11.5px;color:var(--teal)}
+  .step p{color:var(--muted);font-size:14.5px;margin:6px 0 0}
+  /* Recs */
+  .recs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:720px){ .recs{grid-template-columns:1fr} }
+  .rec{display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+  .rec .ic{flex:none;width:42px;height:42px;border-radius:10px;background:var(--surface2);display:grid;place-items:center;font-size:20px}
+  .rec p{margin:0;color:var(--muted);font-size:14.5px}
+  /* Build Freedom */
+  .bf{margin-top:44px;background:var(--navy2);color:#eaf2f9;border-radius:20px;overflow:hidden}
+  @media (prefers-color-scheme: dark){ .bf{background:#10263f;border:1px solid var(--line)} }
+  .bf-inner{padding:32px 28px 28px}
+  @media(max-width:600px){ .bf-inner{padding:24px 18px 20px} }
+  .bf .meta{color:#f0b26b}
+  .bf h2{color:#fff}
+  .bf .intro{color:#c7d8e8;max-width:700px;margin:0}
+  .bf-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}
+  @media(max-width:820px){ .bf-stats{grid-template-columns:1fr 1fr} }
+  @media(max-width:460px){ .bf-stats{grid-template-columns:1fr} }
+  .bf-stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:16px}
+  .bf-stat b{display:block;font-family:Georgia,serif;font-size:30px;line-height:1;color:#fff}
+  .bf-stat b i{font-style:normal;color:#f0b26b}
+  .bf-stat label{display:block;margin-top:7px;font-size:13px;line-height:1.45;color:#bcd0e2}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+  .filters button{appearance:none;border:1px solid rgba(255,255,255,.25);background:transparent;color:#dbe9f5;font:inherit;font-size:13.5px;font-weight:700;padding:10px 14px;border-radius:999px;cursor:pointer;min-height:44px}
+  .filters button[aria-pressed="true"]{background:#fff;color:#0e2a4a;border-color:#fff}
+  .trades{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media(max-width:900px){ .trades{grid-template-columns:1fr 1fr} }
+  @media(max-width:520px){ .trades{grid-template-columns:1fr} }
+  .trade{background:#fff;color:#16222d;border-radius:12px;padding:16px}
+  .trade h3{font-size:16px;display:flex;justify-content:space-between;gap:8px;align-items:start}
+  .badge{flex:none;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:#fdf2e3;color:#92400e}
+  .badge.crit{background:#fee2e2;color:#991b1b} .badge.high{background:#e6f2ef;color:#0b5f52}
+  .trade .tag{font-size:13px;color:#5a6b78;margin:2px 0 12px;line-height:1.4}
+  .trade .pay{font-family:Georgia,serif;font-size:20px;font-weight:700}
+  .trade .pay small{display:block;font-family:ui-sans-system,sans-serif;font-size:12px;font-weight:600;color:#5a6b78;margin-top:2px}
+  .trade .time{font-size:12.5px;color:#5a6b78;border-top:1px solid #e5e9e5;margin-top:12px;padding-top:10px}
+  .bf-strip{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  @media(max-width:720px){ .bf-strip{grid-template-columns:1fr} }
+  .bf-strip .box{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:18px}
+  .bf-strip h3{color:#fff;font-size:16px}
+  .bf-strip p{color:#c7d8e8;font-size:14px;margin:0}
+  .bf-strip strong{color:#fff}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#0e2a4a;font-weight:800;font-size:15px;text-decoration:none;padding:12px 18px;border-radius:10px;margin-top:20px}
+  .btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);margin-left:8px}
+  @media(max-width:520px){ .btn-ghost{margin-left:0} }
+  .bf-src{font-size:12.5px;color:#8fb0cc;margin-top:18px}
+  .bf-src a{color:#cfe3f2}
+  /* Bridge + footer */
+  .bridge{background:var(--amber-soft);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .bridge p{margin:0;color:var(--ink);font-size:16px}
+  .bridge p + p{margin-top:10px;color:var(--muted);font-size:15px}
+  footer{padding:36px 0 48px;color:var(--muted);font-size:13.5px}
+  footer .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;border-top:1px solid var(--line);padding-top:20px}
+  @media(max-width:640px){ footer .cols{grid-template-columns:1fr} }
+  footer h4{color:var(--ink);font-size:14px;margin:0 0 8px}
+  footer ul{margin:0;padding-left:18px} footer li{margin:4px 0}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap nav-inner">
+  <a class="nav-brand" href="#top"><i>§</i><span>COMP 150 Final Project</span></a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#findings">Findings</a><a href="#method">Data &amp; method</a><a href="#recommendations">Recommendations</a><a href="#buildfreedom">Build Freedom</a>
+  </nav>
+</div></header>
+
+<main class="wrap" id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <p class="meta">COMP 150 · Final Project · Report</p>
+    <h1>The biggest jobs <em>pay the least.</em></h1>
+    <p class="lede">America's largest occupations employ tens of millions of people — and most of them pay below the national median. At the other end, the highest-paid jobs pay up to 18 times more and employ almost nobody by comparison. This is the top-end gap, in the Bureau of Labor Statistics' own numbers.</p>
+    <p class="byline">By <strong>Denis Martins</strong> and <strong>Kenneth Martins</strong> · Data: BLS Occupational Employment and Wage Statistics (OEWS), May 2025</p>
+  </div>
+
+  <div class="kpis" aria-label="Key figures">
+    <div class="kpi"><b>32.9<span>M</span></b><label>jobs in the 10 biggest occupations alone — 21.14% of all U.S. jobs</label></div>
+    <div class="kpi"><b>8 <span>of 10</span></b><label>of those biggest occupations pay below the $50,980 national median</label></div>
+    <div class="kpi"><b>18.1<span>×</span></b><label>pay gap — $559,030 at the top vs. $30,890 at the bottom</label></div>
+    <div class="kpi"><b>183,520</b><label>people in all 10 highest-paid occupations combined — about 179× fewer than the biggest 10</label></div>
+  </div>
+
+  <!-- CHARTS -->
+  <section aria-labelledby="gap-h">
+    <div class="sec-head"><h2 id="gap-h">The gap, side by side</h2><p>Two comparisons carry the whole report. Employment is concentrated at the bottom of the pay scale; pay is concentrated where there are hardly any jobs.</p></div>
+    <div class="charts">
+      <div class="card chart-card">
+        <h3>Where the jobs are vs. where the pay is</h3>
+        <p>Total employment, top 10 by size compared with top 10 by pay</p>
+        <div class="bar-row"><div class="bl"><span>10 biggest occupations</span><span>32,900,000 jobs</span></div><div class="track"><div class="fill" style="width:100%"></div></div></div>
+        <div class="bar-row"><div class="bl"><span>10 highest-paid occupations</span><span>183,520 jobs</span></div><div class="track"><div class="fill teal" style="width:2%"></div></div></div>
+        <p class="note">The highest-paid group is so small it barely registers on the same scale — roughly <strong>1 job for every 179</strong> in the biggest occupations. The single biggest occupation, Home Health &amp; Personal Care Aides, employs about 4.3 million people at a median of $17.21/hr.</p>
+      </div>
+      <div class="card chart-card">
+        <h3>Highest pay vs. lowest pay</h3>
+        <p>Median annual wage, extremes among 830 detailed occupations</p>
+        <div class="bar-row"><div class="bl"><span>Highest — Pediatric Surgeons</span><span>$559,030</span></div><div class="track"><div class="fill teal" style="width:100%"></div></div></div>
+        <div class="bar-row"><div class="bl"><span>National median (all occupations)</span><span>$50,980</span></div><div class="track"><div class="fill grey" style="width:14%"></div></div></div>
+        <div class="bar-row"><div class="bl"><span>Lowest-paid occupations</span><span>$30,890</span></div><div class="track"><div class="fill orange" style="width:9%"></div></div></div>
+        <p class="note">The top of the pay scale is almost entirely medical — physicians and surgeons dominate the highest-paid list — and the top-paid occupation of all, Pediatric Surgeons, has just <strong>1,190 jobs</strong> nationwide.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINDINGS -->
+  <section id="findings" aria-labelledby="find-h">
+    <div class="sec-head"><h2 id="find-h">What we found</h2><p>Three findings from 830 detailed occupations in the May 2025 OEWS release.</p></div>
+    <div class="findings">
+      <article class="finding"><div class="num">1</div><h3>Size and pay point in opposite directions</h3><p>The 10 biggest occupations total <strong>32.9 million jobs (21.14% of all employment)</strong>, and <strong>8 of the 10 pay below the $50,980 median</strong>. The work most Americans actually do is not the work that pays well.</p></article>
+      <article class="finding"><div class="num">2</div><h3>Top pay is real — and tiny</h3><p>The 10 highest-paid occupations together employ only <strong>183,520 people</strong>. High pay exists in the data, but as a destination it is statistically out of reach for almost everyone.</p></article>
+      <article class="finding"><div class="num">3</div><h3>The median tells the honest story</h3><p>The mean wage sits above the median because a small number of very high earners pull the average up. We use the <strong>median</strong> throughout — it describes the typical worker, not the average of a skewed distribution.</p></article>
+    </div>
+  </section>
+
+  <!-- METHOD -->
+  <section id="method" aria-labelledby="meth-h">
+    <div class="sec-head"><h2 id="meth-h">Data &amp; method</h2><p>Plain steps, so anyone can check the work.</p></div>
+    <div class="method">
+      <div class="step"><small>Step 1 — Source</small><h3>The spreadsheet we downloaded</h3><p>BLS OEWS, May 2025: 1,401 rows covering major, minor, and detailed occupation groups, with employment and hourly / annual wage estimates.</p></div>
+      <div class="step"><small>Step 2 — Cleaning</small><h3>Detailed occupations only</h3><p>We filtered to the 830 detailed occupations — the specific jobs, not the roll-up categories — so big groups aren't double-counted against their own parts.</p></div>
+      <div class="step"><small>Step 3 — Measure</small><h3>Rank by size, rank by pay</h3><p>We ranked occupations by total employment and by median annual wage, then compared the two top-10 lists: who is in each, how many people, and what they earn.</p></div>
+    </div>
+  </section>
+
+  <!-- RECOMMENDATIONS -->
+  <section id="recommendations" aria-labelledby="rec-h">
+    <div class="sec-head"><h2 id="rec-h">What we would recommend</h2><p>Our chosen direction — Candidate B, the top-end gap story: don't just describe the gap, point policy and career guidance at it.</p></div>
+    <div class="recs">
+      <div class="rec"><div class="ic" aria-hidden="true">🎯</div><div><h3>Target the biggest, lowest-paid jobs</h3><p>Wage and training policy has the most reach where the people are — the multi-million-worker occupations paying below the median — not only at the high-skill top.</p></div></div>
+      <div class="rec"><div class="ic" aria-hidden="true">🪜</div><div><h3>Build ladders out of large low-pay roles</h3><p>Create credential pathways from big feeder jobs (for example, home health aides) into higher-paid licensed roles, so size becomes a pipeline instead of a trap.</p></div></div>
+      <div class="rec"><div class="ic" aria-hidden="true">📊</div><div><h3>Report the median, not the mean</h3><p>Schools, career counselors, and workforce boards should quote median pay by occupation. The mean overstates what a typical worker in the field actually earns.</p></div></div>
+      <div class="rec"><div class="ic" aria-hidden="true">🧭</div><div><h3>Show both numbers before people choose</h3><p>Career guidance should pair every occupation's pay with its headcount. A $559,030 median means something different when the whole occupation has 1,190 jobs.</p></div></div>
+    </div>
+  </section>
+
+  <!-- BUILD FREEDOM -->
+  <section id="buildfreedom" aria-labelledby="bf-h">
+    <div class="bf"><div class="bf-inner">
+      <p class="meta">Also in this project · External initiative</p>
+      <h2 id="bf-h">Build Freedom — the skilled-trades answer</h2>
+      <p class="intro"><a href="https://www.buildfreedom.us/trades" style="color:#fff">BuildFreedom.US</a> is a federal workforce initiative (Industrial Base Analysis &amp; Sustainment Program, with the mikeroweWORKS Foundation) connecting people to skilled-trade jobs, apprenticeships, and scholarships in America's defense industrial base — no four-year degree required. Its published statistics describe almost the mirror image of our findings: mid-size occupations with journey-level pay well above the median, reached by earning while you learn.</p>
+
+      <div class="bf-stats" aria-label="Build Freedom headline statistics">
+        <div class="bf-stat"><b>$80K<i>+</i></b><label>Median pay for journey-level trades — BuildFreedom.US's headline figure; individual trade medians vary (see cards below)</label></div>
+        <div class="bf-stat"><b>678,000<i>+</i></b><label>Active registered apprentices nationwide</label></div>
+        <div class="bf-stat"><b>$0</b><label>Student debt required — sponsors cover training costs</label></div>
+        <div class="bf-stat"><b>$18 → $32<i>/hr</i></b><label>Average apprentice wage, starting to completion</label></div>
+        <div class="bf-stat"><b>+6<i>%</i></b><label>Projected job growth for the trades through 2034</label></div>
+        <div class="bf-stat"><b>~18 <i>mo</i></b><label>Time to start in many trades; programs in all 50 states</label></div>
+      </div>
+
+      <h3 style="color:#fff;font-size:17px;margin:24px 0 4px">The demand behind it — BuildFreedom.US homepage figures</h3>
+      <p style="color:#bcd0e2;font-size:14px;margin:0 0 14px">"The gap is huge. The opportunity is even bigger." — the skills-gap statistics published on the BuildFreedom.US homepage:</p>
+      <div class="bf-stats" aria-label="Build Freedom skills gap statistics" style="margin-top:0">
+        <div class="bf-stat"><b>320,000</b><label>Welding professionals needed by 2029</label></div>
+        <div class="bf-stat"><b>250,000</b><label>Maritime &amp; shipbuilding workers needed over the next decade</label></div>
+        <div class="bf-stat"><b>81,000<i>/yr</i></b><label>Electrician job openings projected annually over the next decade</label></div>
+        <div class="bf-stat"><b>11,000<i>/day</i></b><label>Americans reaching retirement age daily — the outflow the trades must replace</label></div>
+        <div class="bf-stat"><b>2,600<i>+</i></b><label>People helped into trade training by the mikeroweWORKS Foundation, per the homepage</label></div>
+        <div class="bf-stat"><b>70<i>+</i></b><label>IBAS workforce projects aligned under the Build Freedom campaign (Dept. of War)</label></div>
+      </div>
+      <p style="color:#8fb0cc;font-size:12.5px;margin:-6px 0 0">Demand figures as published on the BuildFreedom.US homepage; sources cited there: U.S. Census Bureau; Alliance for Lifetime Income; American Welding Society Foundation; U.S. Navy / NAVSEA; U.S. Bureau of Labor Statistics.</p>
+
+      <h3 style="color:#fff;font-size:17px;margin:22px 0 4px">The eight trades it promotes</h3>
+      <p style="color:#bcd0e2;font-size:14px;margin:0 0 6px">Pay ranges and demand as published by BuildFreedom.US (sourced there to O*NET / BLS May 2025). Filter by demand:</p>
+      <div class="filters" role="group" aria-label="Filter trades by demand">
+        <button type="button" data-filter="all" aria-pressed="true">All 8 trades</button>
+        <button type="button" data-filter="critical" aria-pressed="false">Critical &amp; Very High</button>
+        <button type="button" data-filter="high" aria-pressed="false">High</button>
+      </div>
+      <div class="trades" id="trades">
+        <article class="trade" data-demand="high"><h3>Electrician <span class="badge high">High</span></h3><p class="tag">Wire ships, factories, and homes</p><div class="pay">$43K – $109K<small>Pay range · median $63K+, top 10% $108K+</small></div><p class="time">Time to start: 48 mo · Growth +11% through 2034 · 4 yrs to journeyman</p></article>
+        <article class="trade" data-demand="veryhigh"><h3>Welder <span class="badge">Very High</span></h3><p class="tag">Build the steel backbone of America</p><div class="pay">$39K – $78K<small>Pay range</small></div><p class="time">Time to start: 9 mo · 300+ open roles at Secret clearance level alone</p></article>
+        <article class="trade" data-demand="veryhigh"><h3>CNC Machinist <span class="badge">Very High</span></h3><p class="tag">Machine the parts that defend America</p><div class="pay">$39K – $80K<small>Pay range · journeyman median ≈ $58,750</small></div><p class="time">Time to start: 12 mo</p></article>
+        <article class="trade" data-demand="critical"><h3>Shipfitter <span class="badge crit">Critical</span></h3><p class="tag">Build the Navy's fleet</p><div class="pay">$38K – $72K<small>Pay range</small></div><p class="time">Time to start: 18 mo</p></article>
+        <article class="trade" data-demand="high"><h3>HVAC Technician <span class="badge high">High</span></h3><p class="tag">Keep the mission running</p><div class="pay">$40K – $95K<small>Pay range · journeyman $40–$43/hr in union programs</small></div><p class="time">Time to start: 12 mo</p></article>
+        <article class="trade" data-demand="veryhigh"><h3>Pipefitter <span class="badge">Very High</span></h3><p class="tag">Run the pipe that runs the world</p><div class="pay">$44K – $108K<small>Pay range</small></div><p class="time">Time to start: 60 mo · Apprentices can earn up to $60,000/yr</p></article>
+        <article class="trade" data-demand="high"><h3>Diesel Mechanic <span class="badge high">High</span></h3><p class="tag">Build what defends America</p><div class="pay">$46K – $80K<small>Pay range</small></div><p class="time">Time to start: 24 mo · Apprentice start $25+/hr in union programs</p></article>
+        <article class="trade" data-demand="high"><h3>Mechatronics Technologist <span class="badge high">High</span></h3><p class="tag">Move the mission. Sustain the fight.</p><div class="pay">$48K – $110K<small>Pay range — highest top end of the eight</small></div><p class="time">Time to start: 24 mo</p></article>
+      </div>
+      <p id="trade-count" style="color:#bcd0e2;font-size:13px;margin:10px 0 0" aria-live="polite">Showing all 8 trades.</p>
+
+      <div class="bf-strip">
+        <div class="box"><h3>Apprenticeships: earn while you learn</h3><p>Registered apprenticeships pay from day one, run <strong>2–5 years</strong> with raises every 6–12 months, and end in a Department of Labor credential recognized in <strong>all 50 states</strong>. Most require a high school diploma or GED — no degree, no tuition debt.</p></div>
+        <div class="box"><h3>Scholarships: $15M+ awarded in 2025</h3><p>Partner scholarship programs (including mikeroweWORKS) awarded <strong>$15M+</strong> in 2025 to <strong>1,800+ recipients</strong> in skilled-trade programs — 100% toward tuition, fees, tools, and books, across all 50 states.</p></div>
+      </div>
+
+      <a class="btn" href="https://www.buildfreedom.us/trades">Explore the trades at BuildFreedom.US →</a>
+      <a class="btn btn-ghost" href="https://www.buildfreedom.us/apprenticeships">See apprenticeships</a>
+      <a class="btn btn-ghost" href="https://www.buildfreedom.us/scholarships">See scholarships</a>
+      <p class="bf-src">Statistics as published on BuildFreedom.US, retrieved Dec 1, 2026. Sources cited there: U.S. Department of Labor / Apprenticeship.gov (2025 reporting year), O*NET OnLine based on BLS May 2025 data, Department of War workforce reports, and partner scholarship program reports (2025).</p>
+    </div></div>
+  </section>
+
+  <!-- BRIDGE -->
+  <section aria-labelledby="bridge-h">
+    <div class="bridge">
+      <h2 id="bridge-h" style="font-size:22px">Why the two halves belong on one page</h2>
+      <p>Our OEWS analysis shows the default outcome: the jobs with the most openings tend to pay the least, and the best-paid jobs have almost no openings. The trades Build Freedom promotes sit in between — real headcount demand, journey-level pay BuildFreedom.US puts at $80K+ at the top of its trades hub, and a paid apprenticeship route in instead of student debt.</p>
+      <p>That doesn't close an 18.1× gap on its own. But it is a concrete example of the ladder our recommendations call for: a large, reachable occupation whose pay clears the median.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="cols">
+      <div>
+        <h4>Limits of this project</h4>
+        <ul>
+          <li>One snapshot: OEWS May 2025. Wages and employment move year to year.</li>
+          <li>Medians hide spread inside each occupation — region, experience, and employer matter.</li>
+          <li>OEWS covers wage-and-salary workers; it does not capture the self-employed.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Sources</h4>
+        <ul>
+          <li>U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics (OEWS), May 2025 — 1,401 rows; 830 detailed occupations analyzed.</li>
+          <li><a href="https://www.buildfreedom.us/trades">BuildFreedom.US — Skilled Trades Careers</a></li>
+          <li><a href="https://www.buildfreedom.us/apprenticeships">BuildFreedom.US — Earn While You Learn (Apprenticeships)</a></li>
+          <li><a href="https://www.buildfreedom.us/scholarships">BuildFreedom.US — Scholarships</a></li>
+        </ul>
+        <p style="margin-top:12px">Final Project · COMP 150 · Denis Martins &amp; Kenneth Martins · If we had more time: track the same occupations across several OEWS years and add state-level breakdowns.</p>
+      </div>
+    </div>
+  </footer>
+</main>
+<script>
+(function(){
+  var btns=document.querySelectorAll('.filters button');
+  var trades=document.querySelectorAll('#trades .trade');
+  var count=document.getElementById('trade-count');
+  function apply(f){
+    var n=0;
+    trades.forEach(function(t){
+      var show = f==='all' || (f==='critical' && (t.dataset.demand==='critical'||t.dataset.demand==='veryhigh')) || (f==='high' && t.dataset.demand==='high');
+      t.style.display = show ? '' : 'none';
+      if(show) n++;
+    });
+    count.textContent = f==='all' ? 'Showing all 8 trades.' : ('Showing '+n+' of 8 trades.');
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      btns.forEach(function(x){x.setAttribute('aria-pressed','false')});
+      b.setAttribute('aria-pressed','true');
+      apply(b.dataset.filter);
+    });
+  });
+})();
+</script>
+</body>
+</html>
