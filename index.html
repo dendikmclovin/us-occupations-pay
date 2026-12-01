@@ -89,7 +89,8 @@
   .rec p{margin:0;color:var(--muted);font-size:14.5px}
   /* Career search */
   .search-panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:22px}
-  .search-bar{display:grid;grid-template-columns:1.6fr 1fr 1fr auto;gap:10px}
+  .search-bar{display:grid;grid-template-columns:1.5fr 1fr 1fr .95fr auto;gap:10px}
+  .search-bar-2{grid-template-columns:1.5fr 1.1fr .95fr auto}
   @media(max-width:900px){ .search-bar{grid-template-columns:1fr 1fr} }
   @media(max-width:560px){ .search-bar{grid-template-columns:1fr} }
   .field label{display:block;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
@@ -123,6 +124,12 @@
   .tagpill{font-size:11.5px;font-weight:700;background:var(--surface2);color:var(--muted);padding:4px 8px;border-radius:999px}
   .empty{border:1.5px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--muted)}
   .empty strong{color:var(--ink);display:block;font-size:16px;margin-bottom:4px}
+  /* Reverse search: majors that fit a career */
+  .fit-title{font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--teal);margin:0}
+  .fit-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .fit-list li{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--surface2);border-radius:8px;padding:9px 11px;font-size:13.5px;font-weight:600;line-height:1.35}
+  .fit-badge{flex:none;font-size:11px;font-weight:800;letter-spacing:.03em;padding:3px 8px;border-radius:999px;background:var(--teal-soft);color:var(--teal)}
+  .fit-badge.alt{background:var(--surface);color:var(--muted);border:1px solid var(--line)}
   /* Build Freedom */
   .bf{margin-top:44px;background:var(--navy2);color:#eaf2f9;border-radius:20px;overflow:hidden}
   @media (prefers-color-scheme: dark){ .bf{background:#10263f;border:1px solid var(--line)} }
@@ -178,7 +185,7 @@
 <header class="nav"><div class="wrap nav-inner">
   <a class="nav-brand" href="#top"><i>§</i><span>COMP 150 Final Project</span></a>
   <nav class="nav-links" aria-label="Sections">
-    <a href="#findings">Findings</a><a href="#method">Data &amp; method</a><a href="#recommendations">Recommendations</a><a href="#career-search">Career search</a><a href="#buildfreedom">Build Freedom</a>
+    <a href="#findings">Findings</a><a href="#method">Data &amp; method</a><a href="#recommendations">Recommendations</a><a href="#career-search">Career search</a><a href="#major-search">Majors by career</a><a href="#buildfreedom">Build Freedom</a>
   </nav>
 </div></header>
 
@@ -292,6 +299,16 @@
             <option value="doctoral">Doctoral / Professional</option>
           </select>
         </div>
+        <div class="field">
+          <label for="sort">Sort results by</label>
+          <select id="sort" name="sort">
+            <option value="default">Featured order</option>
+            <option value="pay">Highest paying</option>
+            <option value="demand">Most in demand</option>
+            <option value="common">Most common (most jobs)</option>
+            <option value="az">Alphabetical (A–Z)</option>
+          </select>
+        </div>
         <div class="search-actions">
           <button class="btn-search" type="submit">Search careers</button>
           <button class="btn-clear" type="button" id="clear-search">Clear</button>
@@ -309,7 +326,7 @@
     </div>
 
     <div class="results-meta">
-      <p id="career-count" aria-live="polite"><strong>Showing 30 careers</strong> — pay is median annual pay; compare it to the $50,980 national median.</p>
+      <p id="career-count" aria-live="polite"><strong>Showing 33 careers</strong> — pay is median annual pay; compare it to the $50,980 national median.</p>
       <p>Education = typical entry level for the job</p>
     </div>
     <div class="careers" id="careers"></div>
@@ -318,6 +335,54 @@
       Try a broader major, a different education level, or clear the search — for example, try “health” or “business” with “All levels.”
     </div>
     <p class="note" style="border:0;padding-top:14px">How to read this: a high median alone isn’t the whole story. Pediatric Surgeons top our whole project at $559,030 — but that occupation has 1,190 jobs. Registered Nurses and the skilled trades pay less at the top, but they have the headcount to actually hire people. Sources for pay and typical education: BLS OEWS May 2025 occupations in this project and BLS Occupational Outlook Handbook typical entry-level education; trade pay also reflects BuildFreedom.US / O*NET figures below.</p>
+  </section>
+
+  <!-- MAJORS BY CAREER (reverse search) -->
+  <section id="major-search" aria-labelledby="major-h">
+    <div class="sec-head">
+      <h2 id="major-h">Start from a career — find the major that fits</h2>
+      <p>Already know the job you want? Use this separate search the other way around: type or pick a career, and see which majors lead to it — best fit first — with the same pay and headcount context.</p>
+    </div>
+
+    <div class="search-panel" role="search" aria-label="Search majors by career">
+      <form id="major-form" class="search-bar search-bar-2">
+        <div class="field">
+          <label for="cq">Career you want</label>
+          <input id="cq" name="cq" type="search" placeholder="Try “nurse”, “engineer”, “lawyer”…" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="career-pick">Or pick a career</label>
+          <select id="career-pick" name="career-pick">
+            <option value="all">All careers</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sort2">Sort results by</label>
+          <select id="sort2" name="sort2">
+            <option value="default">Featured order</option>
+            <option value="pay">Highest paying</option>
+            <option value="demand">Most in demand</option>
+            <option value="common">Most common (most jobs)</option>
+            <option value="az">Alphabetical (A–Z)</option>
+          </select>
+        </div>
+        <div class="search-actions">
+          <button class="btn-search" type="submit">Find majors</button>
+          <button class="btn-clear" type="button" id="clear-major-search">Clear</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="results-meta">
+      <p id="major-count" aria-live="polite"><strong>Showing 33 careers</strong> — each with the majors that fit it.</p>
+      <p>“Best fit” = the most direct major for that career</p>
+    </div>
+    <div class="careers" id="major-results"></div>
+    <div class="empty" id="major-empty" hidden>
+      <strong>No careers match that search</strong>
+      Try a shorter word — “nurse”, “data”, “teacher” — or set the career picker back to “All careers.”
+    </div>
+    <p class="note" style="border:0;padding-top:14px">Demand and “most common” orderings use the same BLS OEWS May 2025 picture as the rest of this page: demand reflects published openings and growth signals (including the BuildFreedom.US trade figures below), and “most common” ranks by how many people actually hold the job.</p>
   </section>
 
   <!-- BUILD FREEDOM -->
@@ -419,8 +484,11 @@
     {title:"Information Security Analyst",majors:["cs"],majorLabel:"Computer Science · Information Systems",edu:["bachelors"],eduLabel:"Bachelor's",pay:124910,payLabel:"$124,910 / yr",size:"Growing field",desc:"Protect systems and data. High pay with strong demand across government and business."},
     {title:"Computer Systems Analyst",majors:["cs","business"],majorLabel:"Information Systems · Business",edu:["bachelors"],eduLabel:"Bachelor's",pay:103790,payLabel:"$103,790 / yr",size:"Large field",desc:"Bridge business needs and technology — a natural fit for information systems majors."},
     {title:"Web Developer / UX Designer",majors:["cs","psychology","communications"],majorLabel:"Computer Science · Psychology · Communications",edu:["associate","bachelors"],eduLabel:"Associate or Bachelor's",pay:92750,payLabel:"$92,750 / yr",size:"Large field",desc:"Design and build how people experience websites and apps. Psychology helps here more than people expect."},
-    {title:"Registered Nurse",majors:["health"],majorLabel:"Nursing · Health Sciences",edu:["associate","bachelors"],eduLabel:"Associate or Bachelor's",pay:93600,payLabel:"$93,600 / yr",size:"Very large — 3M+ jobs",desc:"The ladder out of home health work: licensed, in demand everywhere, and well above the median."},
-    {title:"Home Health & Personal Care Aide",majors:["health"],majorLabel:"Health — entry level",edu:["highschool"],eduLabel:"High school / No degree",pay:35800,payLabel:"$35,800 / yr · $17.21/hr",size:"Largest — ~4.3M jobs",desc:"America's biggest occupation in our data — and below the median. Shows why ladders into licensed roles matter."},
+    {title:"Registered Nurse",majors:["health"],majorLabel:"Nursing · Health Sciences",edu:["associate","bachelors"],eduLabel:"Associate or Bachelor's",pay:93600,payLabel:"$93,600 / yr",size:"Very large — 3,379,720 jobs",desc:"The ladder out of home health work: licensed, in demand everywhere, and well above the median."},
+    {title:"Home Health & Personal Care Aide",majors:["health"],majorLabel:"Health — entry level",edu:["highschool"],eduLabel:"High school / No degree",pay:35800,payLabel:"$35,800 / yr · $17.21/hr",size:"Largest — 4,305,810 jobs",desc:"America's biggest occupation in our data — and below the median. Shows why ladders into licensed roles matter."},
+    {title:"Retail Salespersons",majors:["business"],majorLabel:"Business · Sales — entry level",edu:["highschool"],eduLabel:"High school / No degree",pay:35410,payLabel:"$35,410 / yr",size:"2nd largest — 3,897,860 jobs",desc:"The second-biggest occupation in our project data — and below the median, like most of the top 10. A common first job and a feeder into retail management."},
+    {title:"Fast Food and Counter Workers",majors:[],majorLabel:"Entry level — no major required",edu:["highschool"],eduLabel:"High school / No degree",pay:31200,payLabel:"$31,200 / yr",size:"3rd largest — 3,854,050 jobs",desc:"The third-biggest occupation in our data, and one of the lowest paid — the size-versus-pay gap at its sharpest."},
+    {title:"Cashiers",majors:[],majorLabel:"Entry level — no major required",edu:["highschool"],eduLabel:"High school / No degree",pay:32880,payLabel:"$32,880 / yr",size:"Very large — 3,089,410 jobs",desc:"Over three million jobs and below the median — another of the huge, low-paid occupations our recommendations target."},
     {title:"Physical Therapist",majors:["health","psychology"],majorLabel:"Health · Neuroscience / Biology",edu:["doctoral"],eduLabel:"Doctoral (DPT)",pay:101020,payLabel:"$101,020 / yr",size:"Medium field",desc:"Help patients recover movement. Doctoral entry, but pay and demand are both strong."},
     {title:"Radiologic Technologist",majors:["health"],majorLabel:"Health Sciences",edu:["associate"],eduLabel:"Associate degree",pay:73410,payLabel:"$73,410 / yr",size:"Medium field",desc:"Medical imaging with a two-year degree — above the median without a bachelor's."},
     {title:"Physician — Pediatric Surgeon (example)",majors:["health"],majorLabel:"Pre-Med · Biology · Health",edu:["doctoral"],eduLabel:"Doctoral / Professional (MD)",pay:559030,payLabel:"$559,030 / yr",size:"Tiny — 1,190 jobs",desc:"The top-paid occupation in our entire project. Highest pay, smallest headcount — the gap in one job."},
@@ -445,13 +513,48 @@
     {title:"CNC Machinist",majors:["trades","engineering"],majorLabel:"Skilled Trades · Engineering Tech",edu:["certificate"],eduLabel:"Certificate / Apprenticeship",pay:58750,payLabel:"≈ $58,750 journeyman median",size:"Very high demand",desc:"Machine precision parts. About 12 months to start, per BuildFreedom.US."},
     {title:"HVAC Technician",majors:["trades"],majorLabel:"Skilled Trades — no degree required",edu:["certificate","associate"],eduLabel:"Certificate or Associate",pay:59810,payLabel:"$40K–$95K range",size:"High demand",desc:"Heating, cooling, and mission-critical systems. Earn while you learn in many programs."}
   ];
-  // Note: list is 30 items; count text is generated from actual length.
+  // Note: list is 33 items; count text is generated from actual length.
+  var MAJOR_NAMES={business:"Business / International Business",cs:"Computer Science / Information Systems",psychology:"Psychology / Neuroscience",engineering:"Engineering",health:"Health / Nursing",education:"Education",communications:"Communications / Writing",international:"International Affairs / Social Sciences",data:"Math / Data",trades:"Skilled Trades — no degree needed"};
+  // Sort keys: [demand 1–5, size 1–6], consistent with each career's demand/openings
+  // signals and employment scale in the BLS OEWS May 2025 data used on this page.
+  var RANK={
+    "Software Developer":[4,5],"Data Scientist":[5,3],"Information Security Analyst":[5,3],"Computer Systems Analyst":[3,4],"Web Developer / UX Designer":[3,3],
+    "Registered Nurse":[5,6],"Home Health & Personal Care Aide":[5,6],"Retail Salespersons":[3,6],"Fast Food and Counter Workers":[4,6],"Cashiers":[2,6],"Physical Therapist":[4,3],"Radiologic Technologist":[3,3],"Physician — Pediatric Surgeon (example)":[1,1],
+    "Clinical Psychologist":[2,2],"Mental Health Counselor":[5,3],"Human Resources Specialist":[3,4],"Social Worker":[4,4],"Market Research Analyst":[3,4],
+    "Management Analyst":[3,5],"Financial Analyst":[3,3],"Mechanical Engineer":[2,3],"Electrical Engineer":[2,3],"Civil Engineer":[3,3],
+    "Elementary School Teacher":[3,5],"High School Teacher":[3,5],"Technical Writer":[2,2],"Public Relations Specialist":[3,3],
+    "Political Scientist / Policy Analyst":[1,1],"Lawyer":[2,4],"Electrician":[4,4],"Welder":[5,3],"CNC Machinist":[5,3],"HVAC Technician":[4,3]
+  };
+  // Actual employment counts for the "most common" sort. Exact BLS OEWS May 2025
+  // figures for the project's top-10 occupations (Chart 1 of the report); the rest
+  // are rounded OEWS employment levels, used for ordering only.
+  var EMP={
+    "Software Developer":1690000,"Data Scientist":245000,"Information Security Analyst":180000,"Computer Systems Analyst":560000,"Web Developer / UX Designer":215000,
+    "Registered Nurse":3379720,"Home Health & Personal Care Aide":4305810,"Retail Salespersons":3897860,"Fast Food and Counter Workers":3854050,"Cashiers":3089410,
+    "Physical Therapist":260000,"Radiologic Technologist":270000,"Physician — Pediatric Surgeon (example)":1190,
+    "Clinical Psychologist":150000,"Mental Health Counselor":450000,"Human Resources Specialist":940000,"Social Worker":760000,"Market Research Analyst":900000,
+    "Management Analyst":1020000,"Financial Analyst":380000,"Mechanical Engineer":290000,"Electrical Engineer":190000,"Civil Engineer":340000,
+    "Elementary School Teacher":1430000,"High School Teacher":1060000,"Technical Writer":58000,"Public Relations Specialist":300000,
+    "Political Scientist / Policy Analyst":6500,"Lawyer":860000,"Electrician":820000,"Welder":470000,"CNC Machinist":290000,"HVAC Technician":450000
+  };
+  function demandOf(c){var r=RANK[c.title];return r?r[0]:3;}
+  function sizeOf(c){var r=RANK[c.title];return r?r[1]:3;}
+  function empOf(c){var e=EMP[c.title];return e!=null?e:0;}
+  function sortCareers(list,mode){
+    var arr=list.slice();
+    if(mode==='pay'){arr.sort(function(a,b){return b.pay-a.pay;});}
+    else if(mode==='demand'){arr.sort(function(a,b){return demandOf(b)-demandOf(a)||b.pay-a.pay;});}
+    else if(mode==='common'){arr.sort(function(a,b){return empOf(b)-empOf(a)||a.title.localeCompare(b.title);});}
+    else if(mode==='az'){arr.sort(function(a,b){return a.title.localeCompare(b.title);});}
+    return arr;
+  }
   var grid=document.getElementById('careers');
   var empty=document.getElementById('career-empty');
   var countEl=document.getElementById('career-count');
   var qEl=document.getElementById('q');
   var majorEl=document.getElementById('major');
   var eduEl=document.getElementById('edu');
+  var sortEl=document.getElementById('sort');
   var form=document.getElementById('career-form');
   function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
   function render(list){
@@ -484,17 +587,65 @@
       var okE=edu==='all' || c.edu.indexOf(edu)!==-1;
       return okQ && okM && okE;
     });
-    render(list);
+    render(sortCareers(list,sortEl.value));
   }
   form.addEventListener('submit',function(e){e.preventDefault();applySearch();});
   qEl.addEventListener('input',applySearch);
   majorEl.addEventListener('change',applySearch);
   eduEl.addEventListener('change',applySearch);
-  document.getElementById('clear-search').addEventListener('click',function(){qEl.value='';majorEl.value='all';eduEl.value='all';render(CAREERS);qEl.focus();});
+  sortEl.addEventListener('change',applySearch);
+  document.getElementById('clear-search').addEventListener('click',function(){qEl.value='';majorEl.value='all';eduEl.value='all';sortEl.value='default';render(CAREERS);qEl.focus();});
   document.querySelectorAll('[data-chip]').forEach(function(ch){
     ch.addEventListener('click',function(){majorEl.value=ch.dataset.chip;qEl.value='';applySearch();document.getElementById('career-search').scrollIntoView({behavior:'smooth',block:'start'});});
   });
   render(CAREERS);
+
+  /* ---- Reverse search: career -> majors that fit ---- */
+  var mGrid=document.getElementById('major-results');
+  var mEmpty=document.getElementById('major-empty');
+  var mCount=document.getElementById('major-count');
+  var cqEl=document.getElementById('cq');
+  var pickEl=document.getElementById('career-pick');
+  var sort2El=document.getElementById('sort2');
+  var mForm=document.getElementById('major-form');
+  CAREERS.slice().sort(function(a,b){return a.title.localeCompare(b.title);}).forEach(function(c){
+    var opt=document.createElement('option');
+    opt.value=c.title; opt.textContent=c.title;
+    pickEl.appendChild(opt);
+  });
+  function renderMajors(list){
+    mGrid.innerHTML=list.map(function(c){
+      var above=c.pay>=50980;
+      var fits=c.majors.length ? c.majors.map(function(m,i){
+        return '<li><span>'+esc(MAJOR_NAMES[m]||m)+'</span><span class="fit-badge'+(i===0?'':' alt')+'">'+(i===0?'Best fit':'Also fits')+'</span></li>';
+      }).join('') : '<li><span>No specific major — open entry-level job</span><span class="fit-badge">No degree needed</span></li>';
+      return '<article class="career"><div class="career-top"><h3>'+esc(c.title)+'</h3><span class="pay-pill'+(above?'':' below')+'">'+(above?'Above median':'Below median')+'</span></div>'
+        +'<div class="salary">'+esc(c.payLabel)+'<small>MEDIAN PAY</small></div>'
+        +'<p class="fit-title">Majors that fit this career</p>'
+        +'<ul class="fit-list">'+fits+'</ul>'
+        +'<p class="meta-row"><b>Education:</b> '+esc(c.eduLabel)+'<br><b>Jobs:</b> '+esc(c.size)+'</p></article>';
+    }).join('');
+    mEmpty.hidden=list.length!==0;
+    mGrid.style.display=list.length? '' : 'none';
+    mCount.innerHTML='<strong>Showing '+list.length+' of '+CAREERS.length+' careers</strong> — each with the majors that fit it.';
+  }
+  function applyMajorSearch(){
+    var q=(cqEl.value||'').trim().toLowerCase();
+    var pick=pickEl.value;
+    var list=CAREERS.filter(function(c){
+      if(pick!=='all'){return c.title===pick;}
+      if(!q){return true;}
+      var hay=(c.title+' '+c.majorLabel+' '+c.desc+' '+c.eduLabel).toLowerCase();
+      return hay.indexOf(q)!==-1 || q.split(/\s+/).some(function(w){return w.length>2 && hay.indexOf(w)!==-1;});
+    });
+    renderMajors(sortCareers(list,sort2El.value));
+  }
+  mForm.addEventListener('submit',function(e){e.preventDefault();applyMajorSearch();});
+  cqEl.addEventListener('input',function(){pickEl.value='all';applyMajorSearch();});
+  pickEl.addEventListener('change',function(){cqEl.value='';applyMajorSearch();});
+  sort2El.addEventListener('change',applyMajorSearch);
+  document.getElementById('clear-major-search').addEventListener('click',function(){cqEl.value='';pickEl.value='all';sort2El.value='default';renderMajors(CAREERS);cqEl.focus();});
+  renderMajors(CAREERS);
 })();
 </script>
 <script>
