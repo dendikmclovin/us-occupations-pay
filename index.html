@@ -87,6 +87,42 @@
   .rec{display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
   .rec .ic{flex:none;width:42px;height:42px;border-radius:10px;background:var(--surface2);display:grid;place-items:center;font-size:20px}
   .rec p{margin:0;color:var(--muted);font-size:14.5px}
+  /* Career search */
+  .search-panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:22px}
+  .search-bar{display:grid;grid-template-columns:1.6fr 1fr 1fr auto;gap:10px}
+  @media(max-width:900px){ .search-bar{grid-template-columns:1fr 1fr} }
+  @media(max-width:560px){ .search-bar{grid-template-columns:1fr} }
+  .field label{display:block;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+  .field input,.field select{width:100%;height:50px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;padding:0 14px;outline:none}
+  .field input:focus,.field select:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
+  .search-actions{display:flex;align-items:end;gap:8px}
+  .btn-search{height:50px;border:0;border-radius:10px;background:var(--navy);color:#fff;font:inherit;font-weight:800;font-size:15px;padding:0 20px;cursor:pointer;white-space:nowrap}
+  @media (prefers-color-scheme: dark){ .btn-search{background:#234a73} }
+  .btn-clear{height:50px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:14px;padding:0 14px;cursor:pointer}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center}
+  .chips span{font-size:13px;color:var(--muted);font-weight:700}
+  .chip{appearance:none;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font:inherit;font-size:13px;font-weight:700;padding:8px 12px;border-radius:999px;cursor:pointer;min-height:36px}
+  .chip:hover{border-color:var(--teal);color:var(--teal)}
+  .results-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin:20px 0 12px}
+  .results-meta p{margin:0;color:var(--muted);font-size:14px}
+  .results-meta strong{color:var(--ink)}
+  .careers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(max-width:900px){ .careers{grid-template-columns:1fr 1fr} }
+  @media(max-width:560px){ .careers{grid-template-columns:1fr} }
+  .career{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+  .career-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  .career h3{font-size:16px;line-height:1.25}
+  .pay-pill{flex:none;font-size:11px;font-weight:800;letter-spacing:.03em;padding:5px 8px;border-radius:999px;background:var(--teal-soft);color:var(--teal)}
+  .pay-pill.below{background:var(--amber-soft);color:var(--amber)}
+  .career .desc{font-size:13.5px;color:var(--muted);line-height:1.5;margin:0}
+  .career .meta-row{font-size:13px;line-height:1.5;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:auto}
+  .career .meta-row b{color:var(--ink)}
+  .career .salary{font-family:Georgia,serif;font-size:22px;font-weight:700;line-height:1}
+  .career .salary small{display:block;font-family:ui-sans-system,sans-serif;font-size:11.5px;font-weight:600;color:var(--muted);margin-top:4px;letter-spacing:.02em}
+  .tags{display:flex;gap:6px;flex-wrap:wrap}
+  .tagpill{font-size:11.5px;font-weight:700;background:var(--surface2);color:var(--muted);padding:4px 8px;border-radius:999px}
+  .empty{border:1.5px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--muted)}
+  .empty strong{color:var(--ink);display:block;font-size:16px;margin-bottom:4px}
   /* Build Freedom */
   .bf{margin-top:44px;background:var(--navy2);color:#eaf2f9;border-radius:20px;overflow:hidden}
   @media (prefers-color-scheme: dark){ .bf{background:#10263f;border:1px solid var(--line)} }
@@ -142,7 +178,7 @@
 <header class="nav"><div class="wrap nav-inner">
   <a class="nav-brand" href="#top"><i>§</i><span>COMP 150 Final Project</span></a>
   <nav class="nav-links" aria-label="Sections">
-    <a href="#findings">Findings</a><a href="#method">Data &amp; method</a><a href="#recommendations">Recommendations</a><a href="#buildfreedom">Build Freedom</a>
+    <a href="#findings">Findings</a><a href="#method">Data &amp; method</a><a href="#recommendations">Recommendations</a><a href="#career-search">Career search</a><a href="#buildfreedom">Build Freedom</a>
   </nav>
 </div></header>
 
@@ -213,6 +249,75 @@
       <div class="rec"><div class="ic" aria-hidden="true">📊</div><div><h3>Report the median, not the mean</h3><p>Schools, career counselors, and workforce boards should quote median pay by occupation. The mean overstates what a typical worker in the field actually earns.</p></div></div>
       <div class="rec"><div class="ic" aria-hidden="true">🧭</div><div><h3>Show both numbers before people choose</h3><p>Career guidance should pair every occupation's pay with its headcount. A $559,030 median means something different when the whole occupation has 1,190 jobs.</p></div></div>
     </div>
+  </section>
+
+  <!-- CAREER SEARCH -->
+  <section id="career-search" aria-labelledby="career-h">
+    <div class="sec-head">
+      <h2 id="career-h">Search careers by major or education</h2>
+      <p>Try it the way our recommendations suggest — look at pay <em>and</em> how many jobs there actually are. Search by a major or keyword, or filter by the education level you have (or want).</p>
+    </div>
+
+    <div class="search-panel" role="search" aria-label="Career search">
+      <form id="career-form" class="search-bar">
+        <div class="field">
+          <label for="q">Major, interest, or job title</label>
+          <input id="q" name="q" type="search" placeholder="Try “psychology”, “computer science”, “nurse”…" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="major">Major / field</label>
+          <select id="major" name="major">
+            <option value="all">All majors</option>
+            <option value="business">Business / International Business</option>
+            <option value="cs">Computer Science / Information Systems</option>
+            <option value="psychology">Psychology / Neuroscience</option>
+            <option value="engineering">Engineering</option>
+            <option value="health">Health / Nursing</option>
+            <option value="education">Education</option>
+            <option value="communications">Communications / Writing</option>
+            <option value="international">International Affairs / Social Sciences</option>
+            <option value="data">Math / Data</option>
+            <option value="trades">Skilled Trades</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="edu">Education level</label>
+          <select id="edu" name="edu">
+            <option value="all">All levels</option>
+            <option value="highschool">High school / No degree</option>
+            <option value="certificate">Certificate / Apprenticeship</option>
+            <option value="associate">Associate degree</option>
+            <option value="bachelors">Bachelor's degree</option>
+            <option value="masters">Master's degree</option>
+            <option value="doctoral">Doctoral / Professional</option>
+          </select>
+        </div>
+        <div class="search-actions">
+          <button class="btn-search" type="submit">Search careers</button>
+          <button class="btn-clear" type="button" id="clear-search">Clear</button>
+        </div>
+      </form>
+      <div class="chips" aria-label="Popular majors">
+        <span>Popular:</span>
+        <button type="button" class="chip" data-chip="psychology">Psychology</button>
+        <button type="button" class="chip" data-chip="cs">Computer Science</button>
+        <button type="button" class="chip" data-chip="business">Business</button>
+        <button type="button" class="chip" data-chip="health">Health / Nursing</button>
+        <button type="button" class="chip" data-chip="international">International Affairs</button>
+        <button type="button" class="chip" data-chip="trades">Skilled Trades — no degree</button>
+      </div>
+    </div>
+
+    <div class="results-meta">
+      <p id="career-count" aria-live="polite"><strong>Showing 30 careers</strong> — pay is median annual pay; compare it to the $50,980 national median.</p>
+      <p>Education = typical entry level for the job</p>
+    </div>
+    <div class="careers" id="careers"></div>
+    <div class="empty" id="career-empty" hidden>
+      <strong>No careers match that search</strong>
+      Try a broader major, a different education level, or clear the search — for example, try “health” or “business” with “All levels.”
+    </div>
+    <p class="note" style="border:0;padding-top:14px">How to read this: a high median alone isn’t the whole story. Pediatric Surgeons top our whole project at $559,030 — but that occupation has 1,190 jobs. Registered Nurses and the skilled trades pay less at the top, but they have the headcount to actually hire people. Sources for pay and typical education: BLS OEWS May 2025 occupations in this project and BLS Occupational Outlook Handbook typical entry-level education; trade pay also reflects BuildFreedom.US / O*NET figures below.</p>
   </section>
 
   <!-- BUILD FREEDOM -->
@@ -306,6 +411,92 @@
     </div>
   </footer>
 </main>
+<script>
+(function(){
+  var CAREERS=[
+    {title:"Software Developer",majors:["cs","data"],majorLabel:"Computer Science · Information Systems",edu:["bachelors"],eduLabel:"Bachelor's",pay:133080,payLabel:"$133,080 / yr",size:"Large field",desc:"Build apps and systems. One of the clearest bachelor's-to-high-pay paths in the OEWS data."},
+    {title:"Data Scientist",majors:["data","cs"],majorLabel:"Math / Data · Computer Science",edu:["bachelors","masters"],eduLabel:"Bachelor's — Master's helps",pay:108020,payLabel:"$108,020 / yr",size:"Growing field",desc:"Use statistics and code to answer questions — the same kind of work behind this project."},
+    {title:"Information Security Analyst",majors:["cs"],majorLabel:"Computer Science · Information Systems",edu:["bachelors"],eduLabel:"Bachelor's",pay:124910,payLabel:"$124,910 / yr",size:"Growing field",desc:"Protect systems and data. High pay with strong demand across government and business."},
+    {title:"Computer Systems Analyst",majors:["cs","business"],majorLabel:"Information Systems · Business",edu:["bachelors"],eduLabel:"Bachelor's",pay:103790,payLabel:"$103,790 / yr",size:"Large field",desc:"Bridge business needs and technology — a natural fit for information systems majors."},
+    {title:"Web Developer / UX Designer",majors:["cs","psychology","communications"],majorLabel:"Computer Science · Psychology · Communications",edu:["associate","bachelors"],eduLabel:"Associate or Bachelor's",pay:92750,payLabel:"$92,750 / yr",size:"Large field",desc:"Design and build how people experience websites and apps. Psychology helps here more than people expect."},
+    {title:"Registered Nurse",majors:["health"],majorLabel:"Nursing · Health Sciences",edu:["associate","bachelors"],eduLabel:"Associate or Bachelor's",pay:93600,payLabel:"$93,600 / yr",size:"Very large — 3M+ jobs",desc:"The ladder out of home health work: licensed, in demand everywhere, and well above the median."},
+    {title:"Home Health & Personal Care Aide",majors:["health"],majorLabel:"Health — entry level",edu:["highschool"],eduLabel:"High school / No degree",pay:35800,payLabel:"$35,800 / yr · $17.21/hr",size:"Largest — ~4.3M jobs",desc:"America's biggest occupation in our data — and below the median. Shows why ladders into licensed roles matter."},
+    {title:"Physical Therapist",majors:["health","psychology"],majorLabel:"Health · Neuroscience / Biology",edu:["doctoral"],eduLabel:"Doctoral (DPT)",pay:101020,payLabel:"$101,020 / yr",size:"Medium field",desc:"Help patients recover movement. Doctoral entry, but pay and demand are both strong."},
+    {title:"Radiologic Technologist",majors:["health"],majorLabel:"Health Sciences",edu:["associate"],eduLabel:"Associate degree",pay:73410,payLabel:"$73,410 / yr",size:"Medium field",desc:"Medical imaging with a two-year degree — above the median without a bachelor's."},
+    {title:"Physician — Pediatric Surgeon (example)",majors:["health"],majorLabel:"Pre-Med · Biology · Health",edu:["doctoral"],eduLabel:"Doctoral / Professional (MD)",pay:559030,payLabel:"$559,030 / yr",size:"Tiny — 1,190 jobs",desc:"The top-paid occupation in our entire project. Highest pay, smallest headcount — the gap in one job."},
+    {title:"Clinical Psychologist",majors:["psychology"],majorLabel:"Psychology / Neuroscience",edu:["doctoral"],eduLabel:"Doctoral (PhD / PsyD)",pay:92740,payLabel:"$92,740 / yr",size:"Medium field",desc:"Assess and treat mental health. Doctoral path for licensed clinical work."},
+    {title:"Mental Health Counselor",majors:["psychology"],majorLabel:"Psychology",edu:["masters"],eduLabel:"Master's degree",pay:59190,payLabel:"$59,190 / yr",size:"Large, growing field",desc:"Counseling roles you can reach with a master's — above the median, with far more openings than doctoral psychology."},
+    {title:"Human Resources Specialist",majors:["psychology","business"],majorLabel:"Psychology · Business",edu:["bachelors"],eduLabel:"Bachelor's",pay:67650,payLabel:"$67,650 / yr",size:"Large field",desc:"Hiring, training, and workplace issues — a common bachelor's-level landing spot for psychology majors."},
+    {title:"Social Worker",majors:["psychology","international"],majorLabel:"Psychology · Social Sciences",edu:["bachelors","masters"],eduLabel:"Bachelor's — Master's for clinical",pay:58380,payLabel:"$58,380 / yr",size:"Large field",desc:"Connect people to services and support. Clinical roles require a master's and license."},
+    {title:"Market Research Analyst",majors:["business","psychology","data"],majorLabel:"Business · Psychology · Data",edu:["bachelors"],eduLabel:"Bachelor's",pay:74680,payLabel:"$74,680 / yr",size:"Large field",desc:"Study consumers and markets. Good crossover for business, psych, and data skills."},
+    {title:"Management Analyst",majors:["business","international"],majorLabel:"Business · International Business",edu:["bachelors","masters"],eduLabel:"Bachelor's — Master's helps",pay:99410,payLabel:"$99,410 / yr",size:"Large field",desc:"Advise organisations on how to work better. Often called a management consultant."},
+    {title:"Financial Analyst",majors:["business","data"],majorLabel:"Business · Finance · Math",edu:["bachelors"],eduLabel:"Bachelor's",pay:101910,payLabel:"$101,910 / yr",size:"Medium field",desc:"Evaluate investments and business performance. Strong pay for a bachelor's-level business path."},
+    {title:"Mechanical Engineer",majors:["engineering"],majorLabel:"Engineering",edu:["bachelors"],eduLabel:"Bachelor's",pay:99510,payLabel:"$99,510 / yr",size:"Medium field",desc:"Design machines and systems. Classic engineering bachelor's path."},
+    {title:"Electrical Engineer",majors:["engineering"],majorLabel:"Engineering",edu:["bachelors"],eduLabel:"Bachelor's",pay:106950,payLabel:"$106,950 / yr",size:"Medium field",desc:"Design electrical systems — from power to electronics to defense systems."},
+    {title:"Civil Engineer",majors:["engineering"],majorLabel:"Engineering",edu:["bachelors"],eduLabel:"Bachelor's",pay:95890,payLabel:"$95,890 / yr",size:"Medium field",desc:"Design roads, bridges, and infrastructure projects."},
+    {title:"Elementary School Teacher",majors:["education"],majorLabel:"Education",edu:["bachelors"],eduLabel:"Bachelor's + license",pay:62340,payLabel:"$62,340 / yr",size:"Very large field",desc:"One of the largest bachelor's-level professions. Above the national median in this data."},
+    {title:"High School Teacher",majors:["education"],majorLabel:"Education · Subject major",edu:["bachelors"],eduLabel:"Bachelor's + license",pay:64580,payLabel:"$64,580 / yr",size:"Large field",desc:"Teach a subject you majored in — education pairs with almost any field."},
+    {title:"Technical Writer",majors:["communications","cs"],majorLabel:"Writing · Communications · Computer Science",edu:["bachelors"],eduLabel:"Bachelor's",pay:80050,payLabel:"$80,050 / yr",size:"Medium field",desc:"Turn complex topics into clear guides. Writing plus a technical field pays well."},
+    {title:"Public Relations Specialist",majors:["communications","business","international"],majorLabel:"Communications · Business",edu:["bachelors"],eduLabel:"Bachelor's",pay:66750,payLabel:"$66,750 / yr",size:"Medium field",desc:"Shape how organisations communicate with the public and media."},
+    {title:"Political Scientist / Policy Analyst",majors:["international"],majorLabel:"International Affairs · Political Science",edu:["masters"],eduLabel:"Master's degree",pay:132350,payLabel:"$132,350 / yr",size:"Small field",desc:"Research policy and politics for government, think tanks, and nonprofits. Master's is the typical entry for political scientist roles."},
+    {title:"Lawyer",majors:["international","communications"],majorLabel:"Pre-Law · International Affairs · Humanities",edu:["doctoral"],eduLabel:"Doctoral / Professional (JD)",pay:145760,payLabel:"$145,760 / yr",size:"Large field",desc:"Professional degree path. High median, but requires law school and bar admission."},
+    {title:"Electrician",majors:["trades"],majorLabel:"Skilled Trades — no degree required",edu:["highschool","certificate"],eduLabel:"Apprenticeship / Certificate",pay:63000,payLabel:"$63K+ median · $43K–$109K range",size:"High demand — 81,000 openings/yr",desc:"From BuildFreedom.US below: paid apprenticeship route, no four-year degree, pay above the median."},
+    {title:"Welder",majors:["trades"],majorLabel:"Skilled Trades — no degree required",edu:["highschool","certificate"],eduLabel:"Certificate / Apprenticeship",pay:51000,payLabel:"$39K–$78K range",size:"Very high demand — 320,000 needed by 2029",desc:"Short time to start (about 9 months per BuildFreedom.US) and huge replacement demand."},
+    {title:"CNC Machinist",majors:["trades","engineering"],majorLabel:"Skilled Trades · Engineering Tech",edu:["certificate"],eduLabel:"Certificate / Apprenticeship",pay:58750,payLabel:"≈ $58,750 journeyman median",size:"Very high demand",desc:"Machine precision parts. About 12 months to start, per BuildFreedom.US."},
+    {title:"HVAC Technician",majors:["trades"],majorLabel:"Skilled Trades — no degree required",edu:["certificate","associate"],eduLabel:"Certificate or Associate",pay:59810,payLabel:"$40K–$95K range",size:"High demand",desc:"Heating, cooling, and mission-critical systems. Earn while you learn in many programs."}
+  ];
+  // Note: list is 30 items; count text is generated from actual length.
+  var grid=document.getElementById('careers');
+  var empty=document.getElementById('career-empty');
+  var countEl=document.getElementById('career-count');
+  var qEl=document.getElementById('q');
+  var majorEl=document.getElementById('major');
+  var eduEl=document.getElementById('edu');
+  var form=document.getElementById('career-form');
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+  function render(list){
+    grid.innerHTML=list.map(function(c){
+      var above=c.pay>=50980;
+      var pill= above ? 'Above median' : 'Below median';
+      return '<article class="career"><div class="career-top"><h3>'+esc(c.title)+'</h3><span class="pay-pill'+(above?'':' below')+'">'+pill+'</span></div>'
+        +'<div class="salary">'+esc(c.payLabel)+'<small>MEDIAN PAY</small></div>'
+        +'<p class="desc">'+esc(c.desc)+'</p>'
+        +'<div class="tags"><span class="tagpill">'+esc(c.majorLabel)+'</span></div>'
+        +'<p class="meta-row"><b>Education:</b> '+esc(c.eduLabel)+'<br><b>Jobs:</b> '+esc(c.size)+'</p></article>';
+    }).join('');
+    empty.hidden=list.length!==0;
+    grid.style.display=list.length? '' : 'none';
+    countEl.innerHTML='<strong>Showing '+list.length+' of '+CAREERS.length+' careers</strong> — pay is median annual pay; compare it to the $50,980 national median.';
+  }
+  function applySearch(){
+    var q=(qEl.value||'').trim().toLowerCase();
+    var major=majorEl.value;
+    var edu=eduEl.value;
+    var list=CAREERS.filter(function(c){
+      var hay=(c.title+' '+c.majorLabel+' '+c.desc+' '+c.eduLabel).toLowerCase();
+      var okQ=!q || hay.indexOf(q)!==-1 || q.split(/\s+/).some(function(w){return w.length>2 && hay.indexOf(w)!==-1;});
+      // Also allow major keywords typed in search box
+      if(q && !okQ){
+        var map={psychology:'psychology',psych:'psychology','computer':'cs',coding:'cs',business:'business',nurse:'health',nursing:'health',health:'health',engineer:'engineering',teacher:'education',trade:'trades',welder:'trades',international:'international'};
+        for(var k in map){ if(q.indexOf(k)!==-1 && c.majors.indexOf(map[k])!==-1) okQ=true; }
+      }
+      var okM=major==='all' || c.majors.indexOf(major)!==-1;
+      var okE=edu==='all' || c.edu.indexOf(edu)!==-1;
+      return okQ && okM && okE;
+    });
+    render(list);
+  }
+  form.addEventListener('submit',function(e){e.preventDefault();applySearch();});
+  qEl.addEventListener('input',applySearch);
+  majorEl.addEventListener('change',applySearch);
+  eduEl.addEventListener('change',applySearch);
+  document.getElementById('clear-search').addEventListener('click',function(){qEl.value='';majorEl.value='all';eduEl.value='all';render(CAREERS);qEl.focus();});
+  document.querySelectorAll('[data-chip]').forEach(function(ch){
+    ch.addEventListener('click',function(){majorEl.value=ch.dataset.chip;qEl.value='';applySearch();document.getElementById('career-search').scrollIntoView({behavior:'smooth',block:'start'});});
+  });
+  render(CAREERS);
+})();
+</script>
 <script>
 (function(){
   var btns=document.querySelectorAll('.filters button');
