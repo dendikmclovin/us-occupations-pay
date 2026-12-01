@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>U.S. Occupations and Pay — Project Updates</title>
+    <link>https://dendikmclovin.github.io/us-occupations-pay/</link>
+    <atom:link href="https://dendikmclovin.github.io/us-occupations-pay/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Updates and findings from a COMP 150-003 final project analyzing BLS OEWS May 2025 data on U.S. occupations, employment, and pay — by Denis Martins and Kenneth Martins.</description>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 01 Dec 2026 06:30:00 GMT</lastBuildDate>
+
+    <item>
+      <title>Career search launches with 161 careers</title>
+      <link>https://dendikmclovin.github.io/us-occupations-pay/#career-search</link>
+      <guid isPermaLink="false">us-occupations-pay-2026-12-01-career-search</guid>
+      <pubDate>Tue, 01 Dec 2026 06:30:00 GMT</pubDate>
+      <description>The site now includes a two-way career search covering 161 careers. Search by major or education level to find careers that fit, or start from a career and see which majors lead to it. Results can be sorted by highest pay, demand, number of jobs, or A–Z, and every card shows median pay against the $50,980 national median.</description>
+    </item>
+
+    <item>
+      <title>Project website published on GitHub Pages</title>
+      <link>https://dendikmclovin.github.io/us-occupations-pay/</link>
+      <guid isPermaLink="false">us-occupations-pay-2026-12-01-site-live</guid>
+      <pubDate>Tue, 01 Dec 2026 06:14:00 GMT</pubDate>
+      <description>Our final project report is now a public website, hosted on GitHub Pages with the source in a public GitHub repository (README and MIT license included). The site presents the problem, the data and method, the findings, and our recommendations.</description>
+    </item>
+
+    <item>
+      <title>BuildFreedom.US skilled-trades statistics added</title>
+      <link>https://dendikmclovin.github.io/us-occupations-pay/#buildfreedom</link>
+      <guid isPermaLink="false">us-occupations-pay-2026-12-01-buildfreedom</guid>
+      <pubDate>Tue, 01 Dec 2026 06:14:00 GMT</pubDate>
+      <description>A new section adds skilled-trades statistics from BuildFreedom.US — including 320,000 welding professionals needed by 2029, 81,000 electrician openings a year, and trade pay ranges such as electricians at $43K–$109K. The trades back our report's training-ladder recommendation: a reachable path from the biggest, lowest-paid occupations into work that pays above the median.</description>
+    </item>
+
+    <item>
+      <title>Finding: an 18.1× pay gap between the top and bottom occupations</title>
+      <link>https://dendikmclovin.github.io/us-occupations-pay/#findings</link>
+      <guid isPermaLink="false">us-occupations-pay-2026-11-24-pay-gap</guid>
+      <pubDate>Tue, 24 Nov 2026 17:00:00 GMT</pubDate>
+      <description>Comparing pay extremes across the 830 detailed occupations in the BLS OEWS May 2025 data: the highest-paid occupation, Pediatric Surgeons, has a median of $559,030 — about 18.1 times the lowest-paid, Fast Food Cooks at $30,890. All ten highest-paid occupations are medical, and together they employ only 183,520 people.</description>
+    </item>
+
+    <item>
+      <title>Finding: the 10 biggest occupations hold 32.9M jobs — 8 of 10 pay below the median</title>
+      <link>https://dendikmclovin.github.io/us-occupations-pay/#findings</link>
+      <guid isPermaLink="false">us-occupations-pay-2026-11-21-biggest-occupations</guid>
+      <pubDate>Sat, 21 Nov 2026 17:00:00 GMT</pubDate>
+      <description>The ten largest occupations in America employ 32,874,650 people — 21.14% of all U.S. jobs — and eight of the ten pay below the all-occupations median annual wage of $50,980. The single biggest occupation, Home Health and Personal Care Aides (4,305,810 jobs), pays a median of $35,800. Size and pay point in opposite directions.</description>
+    </item>
+
+  </channel>
+</rss>
