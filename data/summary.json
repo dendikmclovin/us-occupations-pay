@@ -1,0 +1,267 @@
+{
+  "source": "BLS OEWS May 2025 career dataset embedded in index.html",
+  "database": "data/occupations.db (table: occupations)",
+  "total_careers": 161,
+  "top_10_by_employment": [
+    {
+      "title": "Home Health & Personal Care Aide",
+      "value": 4305810
+    },
+    {
+      "title": "Retail Salespersons",
+      "value": 3897860
+    },
+    {
+      "title": "Fast Food and Counter Workers",
+      "value": 3854050
+    },
+    {
+      "title": "General and Operations Manager",
+      "value": 3650000
+    },
+    {
+      "title": "Registered Nurse",
+      "value": 3379720
+    },
+    {
+      "title": "Cashiers",
+      "value": 3089410
+    },
+    {
+      "title": "Customer Service Representative",
+      "value": 2700000
+    },
+    {
+      "title": "Waiters and Waitresses",
+      "value": 2240000
+    },
+    {
+      "title": "Heavy Truck Driver",
+      "value": 2200000
+    },
+    {
+      "title": "Janitor and Cleaner",
+      "value": 2170000
+    }
+  ],
+  "top_10_by_median_pay": [
+    {
+      "title": "Physician \u2014 Pediatric Surgeon (example)",
+      "value": 559030
+    },
+    {
+      "title": "Airline Pilot",
+      "value": 226600
+    },
+    {
+      "title": "Dentist",
+      "value": 179210
+    },
+    {
+      "title": "IT Manager",
+      "value": 171650
+    },
+    {
+      "title": "Marketing Manager",
+      "value": 161030
+    },
+    {
+      "title": "Lawyer",
+      "value": 145760
+    },
+    {
+      "title": "Computer and Information Research Scientist",
+      "value": 145080
+    },
+    {
+      "title": "Air Traffic Controller",
+      "value": 144580
+    },
+    {
+      "title": "Petroleum Engineer",
+      "value": 141280
+    },
+    {
+      "title": "Computer Hardware Engineer",
+      "value": 140030
+    }
+  ],
+  "careers_by_education_level": [
+    {
+      "education": "Bachelor's degree",
+      "careers": 42
+    },
+    {
+      "education": "Master's degree",
+      "careers": 16
+    },
+    {
+      "education": "High school / No degree",
+      "careers": 15
+    },
+    {
+      "education": "Bachelor's",
+      "careers": 11
+    },
+    {
+      "education": "Associate degree",
+      "careers": 9
+    },
+    {
+      "education": "Certificate",
+      "careers": 8
+    },
+    {
+      "education": "Bachelor's + license",
+      "careers": 6
+    },
+    {
+      "education": "Associate or Bachelor's",
+      "careers": 4
+    },
+    {
+      "education": "Certificate or Associate",
+      "careers": 4
+    },
+    {
+      "education": "Apprenticeship / Certificate",
+      "careers": 3
+    },
+    {
+      "education": "Bachelor's \u2014 Master's helps",
+      "careers": 3
+    },
+    {
+      "education": "High school + apprenticeship",
+      "careers": 3
+    },
+    {
+      "education": "Certificate / Apprenticeship",
+      "careers": 2
+    },
+    {
+      "education": "High school + license",
+      "careers": 2
+    },
+    {
+      "education": "High school + training / Associate",
+      "careers": 2
+    },
+    {
+      "education": "High school + training / Certificate",
+      "careers": 2
+    },
+    {
+      "education": "High school or Bachelor's",
+      "careers": 2
+    },
+    {
+      "education": "Associate degree / FAA Academy",
+      "careers": 1
+    },
+    {
+      "education": "Bachelor's + FAA licenses",
+      "careers": 1
+    },
+    {
+      "education": "Bachelor's + exams",
+      "careers": 1
+    },
+    {
+      "education": "Bachelor's \u2014 Master's for clinical",
+      "careers": 1
+    },
+    {
+      "education": "Bachelor's \u2014 Master's for new licenses",
+      "careers": 1
+    },
+    {
+      "education": "CDL / Certificate",
+      "careers": 1
+    },
+    {
+      "education": "Certificate (CNA)",
+      "careers": 1
+    },
+    {
+      "education": "Certificate + license",
+      "careers": 1
+    },
+    {
+      "education": "Doctoral (AuD)",
+      "careers": 1
+    },
+    {
+      "education": "Doctoral (DPT)",
+      "careers": 1
+    },
+    {
+      "education": "Doctoral (PhD / PsyD)",
+      "careers": 1
+    },
+    {
+      "education": "Doctoral / Professional (DC)",
+      "careers": 1
+    },
+    {
+      "education": "Doctoral / Professional (DDS/DMD)",
+      "careers": 1
+    },
+    {
+      "education": "Doctoral / Professional (DVM)",
+      "careers": 1
+    },
+    {
+      "education": "Doctoral / Professional (JD)",
+      "careers": 1
+    },
+    {
+      "education": "Doctoral / Professional (MD)",
+      "careers": 1
+    },
+    {
+      "education": "Doctoral / Professional (OD)",
+      "careers": 1
+    },
+    {
+      "education": "Doctoral / Professional (PharmD)",
+      "careers": 1
+    },
+    {
+      "education": "Doctoral \u2014 Master's for some fields",
+      "careers": 1
+    },
+    {
+      "education": "FAA Certificate",
+      "careers": 1
+    },
+    {
+      "education": "High school + academy",
+      "careers": 1
+    },
+    {
+      "education": "High school + academy / Certificate",
+      "careers": 1
+    },
+    {
+      "education": "High school + airline training",
+      "careers": 1
+    },
+    {
+      "education": "High school + certification / Bachelor's",
+      "careers": 1
+    },
+    {
+      "education": "High school + experience",
+      "careers": 1
+    },
+    {
+      "education": "High school + training / Bachelor's",
+      "careers": 1
+    },
+    {
+      "education": "High school or Bachelor's + license",
+      "careers": 1
+    }
+  ]
+}
