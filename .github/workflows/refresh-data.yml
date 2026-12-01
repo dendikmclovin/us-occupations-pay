@@ -1,4 +1,4 @@
-name: Refresh project data
+name: Refresh project data from BLS
 
 on:
   schedule:
@@ -16,8 +16,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Rebuild database and summary from the site data
-        run: python tools/build_data.py
+      - name: Install the Excel reader used by the BLS fetch script
+        run: pip install openpyxl
+      - name: Fetch fresh BLS OEWS data (falls back to the site dataset)
+        run: python tools/fetch_oews.py
       - name: Commit refreshed data if it changed
         run: |
           git config user.name "github-actions"
