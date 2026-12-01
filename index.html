@@ -49,6 +49,13 @@
   .kpi b{display:block;font-family:Georgia,serif;font-size:34px;line-height:1;letter-spacing:-.02em;color:var(--ink)}
   .kpi b span{color:var(--teal)}
   .kpi label{display:block;margin-top:8px;font-size:13.5px;line-height:1.45;color:var(--muted)}
+  /* Live API strip */
+  .api-strip{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;background:var(--teal-soft);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 18px;margin:14px 0 4px;font-size:14px}
+  .api-strip .live-tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);white-space:nowrap}
+  .api-strip .live-dot{width:8px;height:8px;border-radius:50%;background:var(--teal);flex:none}
+  .api-strip .api-item{color:var(--muted)}
+  .api-strip .api-item strong{color:var(--ink);font-variant-numeric:tabular-nums}
+  .api-strip a{margin-left:auto;font-weight:700;font-size:13.5px;white-space:nowrap}
   /* Sections */
   section{padding:36px 0 8px}
   .sec-head{max-width:720px;margin-bottom:20px}
@@ -203,6 +210,14 @@
     <div class="kpi"><b>8 <span>of 10</span></b><label>of those biggest occupations pay below the $50,980 national median</label></div>
     <div class="kpi"><b>18.1<span>×</span></b><label>pay gap — $559,030 at the top vs. $30,890 at the bottom</label></div>
     <div class="kpi"><b>183,520</b><label>people in all 10 highest-paid occupations combined — about 179× fewer than the biggest 10</label></div>
+  </div>
+
+  <div class="api-strip" aria-label="Live project summary from the API">
+    <span class="live-tag"><span class="live-dot" aria-hidden="true"></span>Live from our API</span>
+    <span class="api-item"><strong id="api-total">161</strong> careers covered</span>
+    <span class="api-item">Largest occupation: <strong id="api-largest">Home Health &amp; Personal Care Aide</strong> — <strong id="api-largest-n">4,305,810 jobs</strong></span>
+    <span class="api-item">Top paid: <strong id="api-top">Pediatric Surgeons</strong> — <strong id="api-top-pay">$559,030</strong> median</span>
+    <a href="https://us-occupations-pay-api.vercel.app/api/summary">View the API →</a>
   </div>
 
   <!-- CHARTS -->
@@ -823,6 +838,34 @@
       apply(b.dataset.filter);
     });
   });
+})();
+</script>
+<script>
+(function(){
+  // "Live from our API" strip: fetch the project summary and swap in the live
+  // values. The strip is rendered with the same values as static text first,
+  // so any fetch failure simply leaves the fallback in place.
+  function fmt(n){ return Number(n).toLocaleString('en-US'); }
+  fetch('https://us-occupations-pay-api.vercel.app/api/summary')
+    .then(function(r){ if(!r.ok) throw new Error('bad response'); return r.json(); })
+    .then(function(j){
+      var d = j && j.data; if(!d) return;
+      var total = document.getElementById('api-total');
+      var largest = document.getElementById('api-largest');
+      var largestN = document.getElementById('api-largest-n');
+      var top = document.getElementById('api-top');
+      var topPay = document.getElementById('api-top-pay');
+      if(total && d.total_careers != null) total.textContent = fmt(d.total_careers);
+      if(d.top_10_by_employment && d.top_10_by_employment[0]){
+        if(largest) largest.textContent = d.top_10_by_employment[0].title;
+        if(largestN) largestN.textContent = fmt(d.top_10_by_employment[0].value) + ' jobs';
+      }
+      if(d.top_10_by_median_pay && d.top_10_by_median_pay[0]){
+        if(top) top.textContent = d.top_10_by_median_pay[0].title;
+        if(topPay) topPay.textContent = '$' + fmt(d.top_10_by_median_pay[0].value);
+      }
+    })
+    .catch(function(){ /* keep the static fallback values */ });
 })();
 </script>
 </body>
